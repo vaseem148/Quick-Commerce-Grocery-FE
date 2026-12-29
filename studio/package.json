@@ -1,0 +1,22 @@
+{
+  "name": "baqala-studio",
+  "version": "1.0.0",
+  "description": "Makes the pictures of the goods",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.3.0",
+  "scripts": {
+    "shoot": "node shoot.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "@fontsource/zain": "^6.0.0",
+    "oidn-webgpu": "^0.7.1",
+    "oidn-weights": "2.3.0-1",
+    "puppeteer-core": "^26.3.0",
+    "three": "^0.188.0",
+    "three-gpu-pathtracer": "^0.0.31",
+    "three-mesh-bvh": "^0.10.1"
+  }
+}
