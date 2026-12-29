@@ -200,6 +200,8 @@ async function buy() {
   await office.press('60×');
   await office.until('somebody to pick it', () => document.querySelectorAll('.steps .over').length >= 2);
   check(true, `the office sees that order ${id} is being picked`);
+  // Slowly now: on a slow computer the rider would be there and back before somebody looks.
+  await office.press('1×');
 
   // In the middle of it all the server is killed, and comes back.
   const [now, listed] = await office.api('/now').then((one) => [one.now, one.orders.length]);
@@ -220,6 +222,7 @@ async function buy() {
   await pause(700);
   await office.picture('3-dispatch');
   await office.go(`/orders/${id}`);
+  await office.press('60×');
   await me.until('the rider to come', () => /is on the way/.test(document.querySelector('.stages').innerText));
   await office.press('1×');
   await pause(500);
