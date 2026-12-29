@@ -25,6 +25,8 @@ let bad = 0;
 const check = (good, text) => {
   if (!good) bad++;
   console.log(`${good ? 'ok  ' : 'FAIL'} ${text}`);
+  // On GitHub this puts the text on the page of the run, where one can read it without opening the log.
+  if (!good && process.env.GITHUB_ACTIONS) console.log(`::error::${what}: ${text.replaceAll('\n', '%0A')}`);
 };
 setTimeout(() => (check(false, 'this takes too long'), process.exit(1)), 240_000).unref();
 if (folder) await mkdir(folder, { recursive: true });
